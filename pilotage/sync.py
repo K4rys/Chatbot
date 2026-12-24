@@ -46,8 +46,16 @@ EN_COURS_A = {"02 - OFFRE ENVOYEE": ["A06"], "02B - OFFRE ACCEPTEE": ["A07", "B0
 MARQUEUR = re.compile(r'<script type="application/json" id="seed-ops">(.*?)</script>', re.S)
 
 
+# Collab WIIM numérote ses étapes autrement (« 2 - OFFRE EN COURS », etc.).
+ETAPES_WIIM = {"1": "01 - A L'ETUDE", "2": "02 - OFFRE ENVOYEE", "3": "03 - PV SIGNEE",
+               "4": "04 - AAE SIGNEE", "5": "06 - OUT"}
+
+
 def norm_etape(e: str) -> str:
     e = re.sub(r"\s+", " ", e.strip().upper())
+    m = re.match(r"^(\d) - ", e)
+    if m and m.group(1) in ETAPES_WIIM:
+        return ETAPES_WIIM[m.group(1)]
     for ref in ETAPES:
         if e.startswith(ref.split(" - ")[0] + " "):
             return ref
@@ -115,7 +123,7 @@ def appliquer(ops: list[dict], pipeline: list[dict], jour: str) -> tuple[list[di
             par_dossier[d["dossier"]] = o
             journal.append(f"Nouvelle opération : {o['nom']} ({etape})")
             continue
-        if d.get("groupe") and not o.get("groupe"):
+        if d.get("groupe") and o.get("groupe") != d["groupe"]:
             o["groupe"] = d["groupe"]
             o["maj"] = jour
         if o.get("etape") != etape:

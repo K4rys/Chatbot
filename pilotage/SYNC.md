@@ -24,7 +24,10 @@ ni dans ce dépôt. **Les données des opérations ne sont jamais commitées.**
 Les opérations et activités en association portent un champ `groupe` (absent = MS PROJETS), qui alimente
 le filtre « Périmètre » de l'application. Ne jamais retirer ni modifier ce champ.
 
-**Collab Emmanuel Costier** — Drive « Collab ECO - SGO » (`0ADMAwPUXG0yiUk9PVA`), `groupe` = `Collab Emmanuel Costier`,
+Le `groupe` porte le nom du Drive (« Collab ECO », « Collab ADI », « Collab JBA », « Collab WIIM », « FMDB ») ; c'est
+l'en-tête affiché dans l'application.
+
+**Collab ECO** — Drive « Collab ECO - SGO » (`0ADMAwPUXG0yiUk9PVA`), `groupe` = `Collab ECO`,
 `drive` = `Collab ECO - SGO`. Mêmes règles que MS PROJETS (création à partir de 02) :
 
 | Étape | ID dossier |
@@ -36,8 +39,36 @@ le filtre « Périmètre » de l'application. Ne jamais retirer ni modifier ce c
 | 05 - ACHEVES | `1zSs1tgPbr_eETw-jmIacFfRccxKlimXv` |
 | 06 - OUT | `1HX2n86zS8lbnmnK14qK62NgHZPsMopC2` |
 
-**Collab Aymeric Dias** — dossier partagé « MARNE ET OCEAN » (`1bUjOwnlt_4ADCHKvvEvKh55uHCOgMgJS`, propriété d'A. Dias)
-et Drive « Collab ADI - SGO » (`0ACktlsz_k1RRUk9PVA`), `groupe` = `Collab Aymeric Dias`. Pas de dossiers d'étape :
+**Collab JBA**, **Collab Cyril**, **Collab FTR** — même organisation et mêmes règles que Collab ECO
+(`groupe` = `Collab JBA` / `Collab Cyril` / `Collab FTR`, `drive` = nom du Drive). Au 24/12/2026, Cyril et FTR n'ont
+aucune opération ; dès qu'un dossier apparaît en 02 à 04, l'opération est créée.
+
+| Étape | Collab JBA SGO (`0APgBREtWBKivUk9PVA`) | Collab Cyril - SGO (`0AFDvXQr1VjTGUk9PVA`) | Collab FTR - SGO (`0ALbTGJ3zqoWxUk9PVA`) |
+|---|---|---|---|
+| 02 | `1Nlc0L8gxoTaReGSfjlN2AVNcXt2rAq2U` | `1jzL3eQhMr6JKYiq5sGeqfU3qCeVU7cJS` | `1maITcErFUwK5EdPYBPsoG62briktWzLT` |
+| 02B | `1zo0SdMghC3gUBKqIyaBswX9zJbA8qpQ8` | `15dy77hpxh4mjdDblPN25SdcOQVcBxzcU` | `1bPVGyKoKzZY-qaVoU8vZDztMFa1VBkGn` |
+| 03 | `1DEISe0GOwkINtCGJJd34RrNpXCQz4-6J` | `1fYdjhxUlY3Obgizkp7zRQHvhC5FmxBfX` | `15PZSXepMNIkIRpEq6I4_a07G9Z7B8dCq` |
+| 04 | `1GQ_-D8vB_Wt75CfqcKX9kXpVv-xSfvxI` | `1SjIX-b0q43sHGnOL5zpV2Wk9MlV561HV` | `1VY-DdjA5GRYztV3alKRsEeCRxSUE5S9L` |
+| 05 | `18pJjMIViw0SwSm15YYh0LCIguSDTmGRm` | `12Rw9OxxCxGpOO588oDKgxwUqUvPwf6Ar` | `1a-fG37F9K_ybqdiPPKNr1MkNIiC4z7Y2` |
+| 06 | `1rH6VWHD3p891sL3E4fGuH0MEMFF9oFkl` | `1FrypqT3MAur7gVutireS-ZrdwcksU-Y6` | `1wwipUes2OrMiv3sy5nPn2IJ45sARA5if` |
+
+**Collab WIIM** — Drive « Collab WIIM » (`0ADkXNhyldsHpUk9PVA`), `groupe` = `Collab WIIM`, `drive` = `Collab WIIM`.
+Suivre **uniquement** le dossier « DOSSIERS » (`1XOP0jxYMDgSZelrRDMVbbqFhwSkOXDXP`) ; ignorer les autres dossiers
+(00 - ASSOCIES WIIM CLUB, ADMINISTRATIF WIIM, PROPECTS WIIM). Étapes numérotées autrement, converties par `sync.py`
+(« 2 - OFFRE EN COURS » → 02, « 3 - PV SIGNEE » → 03, « 4 - AAE SIGNE » → 04, « 5 - OUT » → 06) : mettre dans
+`pipeline.json` le nom d'étape tel qu'il est dans le Drive.
+
+| Étape WIIM | ID dossier |
+|---|---|
+| 2 - OFFRE EN COURS | `11LLS5oFz1bwACFaRlZUMHzPVKkRc1Rst` |
+| 3 - PV SIGNEE | `1hi-P7vm61zmtdZlusA7mWfNRiIAyox8z` |
+| 4 - AAE SIGNE | `10Qx2hMVwPgBeM9tU61X-FSFYShtOVcwL` |
+| 5 - OUT | `10YgRr6iXEMXfzDIz_OFohRSCJLaBEihO` |
+
+(« 0 - Annonces » et « 1 - A L'ETUDE » : pas d'opération, comme 01 chez MS PROJETS.)
+
+**Collab ADI** — dossier partagé « MARNE ET OCEAN » (`1bUjOwnlt_4ADCHKvvEvKh55uHCOgMgJS`, propriété d'A. Dias)
+et Drive « Collab ADI - SGO » (`0ACktlsz_k1RRUk9PVA`), `groupe` = `Collab ADI`. Pas de dossiers d'étape :
 pas d'entrée dans `pipeline.json`. Opérations suivies par leur journal et leurs pièces :
 - Opération `drv-1pYSIDhjZWCDC-lPzmAx0ZHhzyct9G2pT` : journal `1thJNzPrcZIRcHVO_o9iyWpEWSuXPZmIN` ;
   pièces nouvelles dans le dossier `1pYSIDhjZWCDC-lPzmAx0ZHhzyct9G2pT`.
@@ -46,26 +77,18 @@ pas d'entrée dans `pipeline.json`. Opérations suivies par leur journal et leur
 - Un nouveau sous-dossier dans MARNE ET OCEAN : ne pas créer d'opération, le signaler dans le compte rendu.
 - Changement d'étape : seulement si une pièce l'établit (promesse signée → 03, acte → 04), en le disant dans le commentaire.
 
-**FMDB** — Drive « FMDB » (`0APN8rT2b9qXCUk9PVA`), `groupe` = `FMDB`.
+**FMDB** — Drive « FMDB » (`0APN8rT2b9qXCUk9PVA`), `groupe` = `FMDB`. **Uniquement le dossier RPZ** ; ignorer
+Associés, Events, Podcasts et le reste du Drive (fiches Associés et Événements supprimées le 24/12/2026 : ne pas les recréer).
 - Opération `drv-1kdf2JaG4j4q8ja9IQQTUXM7JlS-7WS-a` (acquisition en commun avec un accompagné) : suivre son étape dans les dossiers
-  d'étape du dossier d'accompagnement « ELITE 03 » (`12DZl3gfujZlu8W49CMYRD5jBvWB28A27`), avec `"creer": false` (les autres dossiers sont ceux de l'accompagné, pas les tiens) :
+  d'étape du dossier d'accompagnement « ELITE 03 » (`12DZl3gfujZlu8W49CMYRD5jBvWB28A27`, dans RPZ), avec `"creer": false` (les autres dossiers sont ceux de l'accompagné, pas les tiens) :
   02 `1or-mL6-6l4nv3FWSodKsjLGHwg0_ZRFp`, 02B `1-ON-in2bVeeEn8GizOlTrYOjc60l9fNv`, 03 `1CAgSTFz--uff2UpCQh9JCKbKTZLbMOlS`,
   04 `1ehiPJOXw5kMxw6vMhpQ39y2HT6C-vk98`, 05 `1xYUnRWcpf8D1BK51jKYxWLOzvwXwfguD`, 06 `107wgX4TH4XOFaGqqH98EJBcmVUoX4BtC`.
   Ses faits datés viennent du journal RPZ ci-dessous.
-- Activités (`"activite": true` : uniquement des tâches spécifiques, pas de checklist standard) :
-
-| Activité | Opération | Journal |
-|---|---|---|
-| RPZ | `drv-1dDrNXtZRbjyX0S2kjEpKiNZ0PUN2sDnf` | `1ZDPR6EBZBdsW_AKRWRotKahwhbEM8pmU` |
-| Associé de FMDB France | `drv-11wGyL_Kji2pUKlBNUll4JnJAtzP1loy4` | `1otQJxAE0xhYPNjvLAZjHq91ArAGUgX-M` |
-| Événements | `drv-1BvoMLzqi2IHoHUN5jpxieRuTCVsslnd0` | `1kv9a2OHSCwtzIyZzat0PPPXLW3-Xn5XY` |
-| Podcasts | pas encore de fiche | `1NYs701f2H1Z2u2xlj4O9Jm_h7QXtPjPm` |
-
-  Pour une activité : chaque point d'attention du journal devient ou met à jour une tâche spécifique (préfixe R, S, E,
-  puis P pour Podcasts, numéro suivant le plus grand existant), avec date cible et date de rappel quand le journal
-  donne une date. Point réglé d'après le journal : statut « Terminé » avec la date réelle. Créer la fiche Podcasts
-  (`drv-1eDVXXVDZfcTX8czri0zwVNrstmQzLyfU`, `"activite": true`, `groupe` = `FMDB`, `typos` vides) seulement quand
-  son journal contient un point.
+- Activité RPZ (`"activite": true` : uniquement des tâches spécifiques, pas de checklist standard) :
+  opération `drv-1dDrNXtZRbjyX0S2kjEpKiNZ0PUN2sDnf`, journal `1ZDPR6EBZBdsW_AKRWRotKahwhbEM8pmU`.
+  Chaque point d'attention du journal devient ou met à jour une tâche spécifique (préfixe R, numéro suivant le plus
+  grand existant), avec date cible et date de rappel quand le journal donne une date. Point réglé d'après le journal :
+  statut « Terminé » avec la date réelle.
 - Les dossiers des accompagnés (Elite, etc.) ne deviennent pas des opérations : leurs échéances restent des tâches de
   l'activité RPZ.
 
@@ -78,11 +101,11 @@ date de rappel 1 à 4 semaines avant l'échéance selon son poids ; mettre `"maj
 2. Lister les sous-dossiers de chaque étape (Drive `search_files`, `parentId = '<id étape>'`,
    `mimeType = 'application/vnd.google-apps.folder'`) et écrire `pipeline.json` :
    `[{"dossier": "<id>", "nom": "<titre du dossier>", "etape": "<étape>"}]` (étapes 02 à 06),
-   pour MS PROJETS, Collab ECO (avec `groupe` et `drive`) et les étapes ELITE 03 (avec `groupe` et `"creer": false`).
+   pour MS PROJETS, Collab ECO, JBA, Cyril, FTR et WIIM / DOSSIERS (avec `groupe` et `drive`) et les étapes ELITE 03 (avec `groupe` et `"creer": false`).
 3. `python pilotage/sync.py appliquer ops.json pipeline.json ops_maj.json` : crée les nouvelles opérations
    (à partir de 02 - OFFRE ENVOYEE) avec les statuts que leur étape implique, met à jour les étapes,
    marque abandonnées celles passées en 06 - OUT.
-4. Pour chaque opération des étapes 02 à 04, et pour les opérations Collab ADI et les activités FMDB, dont le journal `_HISTORIQUE`
+4. Pour chaque opération des étapes 02 à 04, et pour les opérations Collab ADI et l'activité RPZ, dont le journal `_HISTORIQUE`
    (ou, sans journal, le dossier de pièces) a été modifié depuis la dernière mise à jour (champ `maj` de l'opération) : lire le journal (`read_file_content`) et mettre à jour dans
    `ops_maj.json` les statuts, dates réelles, dates cibles et commentaires des tâches concernées.
    - Statut seulement s'il est établi par le journal ; sinon commentaire « à vérifier ».
@@ -104,4 +127,6 @@ date de rappel 1 à 4 semaines avant l'échéance selon son poids ; mettre `"maj
 - Opération nouvelle : ajoutée.
 - Opération connue avec `maj` plus récent : étape, typologies et tâches mises à jour, **sauf** les tâches
   modifiées à la main (marquées `manuel`) et les typologies retouchées à la main.
-- Rien n'est supprimé côté navigateur ; une opération passée en 06 - OUT apparaît comme abandonnée.
+- Rien n'est supprimé par la synchro ; une opération passée en 06 - OUT apparaît comme abandonnée. Pour retirer une
+  fiche, l'ajouter à `supprimes` de `meta/etat` (horodatage en ms postérieur à son `modif`) et supprimer `ops/<id>`.
+- Changement de `groupe` dans `pipeline.json` : `sync.py` le reporte (renommage d'en-tête).
