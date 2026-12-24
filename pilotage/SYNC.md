@@ -1,4 +1,4 @@
-# Mise à jour quotidienne depuis le Drive MS PROJETS
+# Mise à jour quotidienne depuis le Drive (MS PROJETS et projets en association)
 
 Procédure suivie chaque matin par la tâche planifiée. Elle met à jour l'application publiée
 (https://claude.ai/artifact/69EmpwzayNY4brvvTvY8h6) à partir du Drive, sans rien écrire dans le Drive
@@ -20,17 +20,70 @@ ni dans ce dépôt. **Les données des opérations ne sont jamais commitées.**
 - Journal d'opération : fichier `_HISTORIQUE_*.xlsx` dans le sous-dossier « Y - Correspondance & Historique »
   de chaque opération (mis à jour chaque nuit vers 5 h, heure de Paris).
 
+## Projets en association (depuis le 24/12/2026)
+Les opérations et activités en association portent un champ `groupe` (absent = MS PROJETS), qui alimente
+le filtre « Périmètre » de l'application. Ne jamais retirer ni modifier ce champ.
+
+**Collab Emmanuel Costier** — Drive « Collab ECO - SGO » (`0ADMAwPUXG0yiUk9PVA`), `groupe` = `Collab Emmanuel Costier`,
+`drive` = `Collab ECO - SGO`. Mêmes règles que MS PROJETS (création à partir de 02) :
+
+| Étape | ID dossier |
+|---|---|
+| 02 - OFFRE ENVOYEE | `13jmZhNyfX93X2Y5UQVSXV0Ry2TVOtkdX` |
+| 02B - OFFRE ACCEPTEE | `1bNxMaCZWRpXCRQEBVoI6Hbnx8b4OYVVk` |
+| 03 - PV SIGNEE | `1clGYbGrF9iajRZmUHCLypLiVo_dz-6Tx` |
+| 04 - AAE SIGNEE | `1RsQzjn5_nLV2Uw9LtRMuc_nv_1a19nCC` |
+| 05 - ACHEVES | `1zSs1tgPbr_eETw-jmIacFfRccxKlimXv` |
+| 06 - OUT | `1HX2n86zS8lbnmnK14qK62NgHZPsMopC2` |
+
+**Collab Aymeric Dias** — dossier partagé « MARNE ET OCEAN » (`1bUjOwnlt_4ADCHKvvEvKh55uHCOgMgJS`, propriété d'A. Dias)
+et Drive « Collab ADI - SGO » (`0ACktlsz_k1RRUk9PVA`), `groupe` = `Collab Aymeric Dias`. Pas de dossiers d'étape :
+pas d'entrée dans `pipeline.json`. Opérations suivies par leur journal et leurs pièces :
+- Opération `drv-1pYSIDhjZWCDC-lPzmAx0ZHhzyct9G2pT` : journal `1thJNzPrcZIRcHVO_o9iyWpEWSuXPZmIN` ;
+  pièces nouvelles dans le dossier `1pYSIDhjZWCDC-lPzmAx0ZHhzyct9G2pT`.
+- Opération `drv-1r4e6L7pl6JhS6ztBP82YRbdLuuhBCXQu` : pas de journal ; pièces nouvelles dans le
+  dossier `1r4e6L7pl6JhS6ztBP82YRbdLuuhBCXQu`.
+- Un nouveau sous-dossier dans MARNE ET OCEAN : ne pas créer d'opération, le signaler dans le compte rendu.
+- Changement d'étape : seulement si une pièce l'établit (promesse signée → 03, acte → 04), en le disant dans le commentaire.
+
+**FMDB** — Drive « FMDB » (`0APN8rT2b9qXCUk9PVA`), `groupe` = `FMDB`.
+- Opération `drv-1kdf2JaG4j4q8ja9IQQTUXM7JlS-7WS-a` (acquisition en commun avec un accompagné) : suivre son étape dans les dossiers
+  d'étape du dossier d'accompagnement « ELITE 03 » (`12DZl3gfujZlu8W49CMYRD5jBvWB28A27`), avec `"creer": false` (les autres dossiers sont ceux de l'accompagné, pas les tiens) :
+  02 `1or-mL6-6l4nv3FWSodKsjLGHwg0_ZRFp`, 02B `1-ON-in2bVeeEn8GizOlTrYOjc60l9fNv`, 03 `1CAgSTFz--uff2UpCQh9JCKbKTZLbMOlS`,
+  04 `1ehiPJOXw5kMxw6vMhpQ39y2HT6C-vk98`, 05 `1xYUnRWcpf8D1BK51jKYxWLOzvwXwfguD`, 06 `107wgX4TH4XOFaGqqH98EJBcmVUoX4BtC`.
+  Ses faits datés viennent du journal RPZ ci-dessous.
+- Activités (`"activite": true` : uniquement des tâches spécifiques, pas de checklist standard) :
+
+| Activité | Opération | Journal |
+|---|---|---|
+| RPZ | `drv-1dDrNXtZRbjyX0S2kjEpKiNZ0PUN2sDnf` | `1ZDPR6EBZBdsW_AKRWRotKahwhbEM8pmU` |
+| Associé de FMDB France | `drv-11wGyL_Kji2pUKlBNUll4JnJAtzP1loy4` | `1otQJxAE0xhYPNjvLAZjHq91ArAGUgX-M` |
+| Événements | `drv-1BvoMLzqi2IHoHUN5jpxieRuTCVsslnd0` | `1kv9a2OHSCwtzIyZzat0PPPXLW3-Xn5XY` |
+| Podcasts | pas encore de fiche | `1NYs701f2H1Z2u2xlj4O9Jm_h7QXtPjPm` |
+
+  Pour une activité : chaque point d'attention du journal devient ou met à jour une tâche spécifique (préfixe R, S, E,
+  puis P pour Podcasts, numéro suivant le plus grand existant), avec date cible et date de rappel quand le journal
+  donne une date. Point réglé d'après le journal : statut « Terminé » avec la date réelle. Créer la fiche Podcasts
+  (`drv-1eDVXXVDZfcTX8czri0zwVNrstmQzLyfU`, `"activite": true`, `groupe` = `FMDB`, `typos` vides) seulement quand
+  son journal contient un point.
+- Les dossiers des accompagnés (Elite, etc.) ne deviennent pas des opérations : leurs échéances restent des tâches de
+  l'activité RPZ.
+
+Règles communes : une date tirée d'un document non signé, de notes Gemini ou calculée le dit dans le commentaire ;
+date de rappel 1 à 4 semaines avant l'échéance selon son poids ; mettre `"maj"` à la date du jour.
+
 ## Étapes
 1. `Artifact` action `read` sur l'URL ci-dessus ; enregistrer la page, puis
    `python pilotage/sync.py extraire <page> ops.json` (état de la veille).
 2. Lister les sous-dossiers de chaque étape (Drive `search_files`, `parentId = '<id étape>'`,
    `mimeType = 'application/vnd.google-apps.folder'`) et écrire `pipeline.json` :
-   `[{"dossier": "<id>", "nom": "<titre du dossier>", "etape": "<étape>"}]` (étapes 02 à 06).
+   `[{"dossier": "<id>", "nom": "<titre du dossier>", "etape": "<étape>"}]` (étapes 02 à 06),
+   pour MS PROJETS, Collab ECO (avec `groupe` et `drive`) et les étapes ELITE 03 (avec `groupe` et `"creer": false`).
 3. `python pilotage/sync.py appliquer ops.json pipeline.json ops_maj.json` : crée les nouvelles opérations
    (à partir de 02 - OFFRE ENVOYEE) avec les statuts que leur étape implique, met à jour les étapes,
    marque abandonnées celles passées en 06 - OUT.
-4. Pour chaque opération des étapes 02 à 04 dont le journal `_HISTORIQUE` a été modifié depuis la dernière
-   mise à jour (champ `maj` de l'opération) : lire le journal (`read_file_content`) et mettre à jour dans
+4. Pour chaque opération des étapes 02 à 04, et pour les opérations Collab ADI et les activités FMDB, dont le journal `_HISTORIQUE`
+   (ou, sans journal, le dossier de pièces) a été modifié depuis la dernière mise à jour (champ `maj` de l'opération) : lire le journal (`read_file_content`) et mettre à jour dans
    `ops_maj.json` les statuts, dates réelles, dates cibles et commentaires des tâches concernées.
    - Statut seulement s'il est établi par le journal ; sinon commentaire « à vérifier ».
    - Citer la source dans le commentaire (« journal »), dates au format JJ/MM/AAAA.
@@ -44,7 +97,7 @@ ni dans ce dépôt. **Les données des opérations ne sont jamais commitées.**
    Si l'accès en ligne est déployé (variables `PILOTAGE_URL` et `PILOTAGE_SYNC_TOKEN` disponibles), envoyer aussi
    `ops_maj.json` : `POST $PILOTAGE_URL/api/pilotage/sync` avec `Authorization: Bearer $PILOTAGE_SYNC_TOKEN` et le corps
    `{"login": "<compte MS PROJETS>", "operations": <contenu de ops_maj.json>}`.
-6. Compte rendu final (3 à 8 lignes) : opérations créées, changements d'étape, nouvelles alertes critiques,
+6. Compte rendu final (3 à 8 lignes), par périmètre : opérations créées, changements d'étape, nouvelles alertes critiques,
    échéances des 7 prochains jours.
 
 ## Ce que fait le navigateur

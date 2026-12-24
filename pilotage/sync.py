@@ -9,6 +9,10 @@ dossiers d'opération avec le connecteur Google Drive et lui passe le résultat.
     python pilotage/sync.py appliquer ops.json pipeline.json ops_maj.json [--date AAAA-MM-JJ]
         pipeline.json = [{"dossier": "<id dossier Drive>", "nom": "25.03 MONTMORENCY - GRETRY",
                           "etape": "03 - PV SIGNEE"}, ...]
+        Champs facultatifs d'une entrée (projets en association, voir SYNC.md) :
+          "groupe" : périmètre affiché dans l'application (absent = MS PROJETS) ;
+          "drive"  : nom du Drive source, repris dans la source de l'opération créée ;
+          "creer"  : false = suivre l'étape d'une opération connue sans en créer de nouvelle.
         - opération connue : met à jour son étape (déplacement de dossier) ;
         - nouveau dossier en 02, 02B, 03 ou 04 : crée l'opération avec les tâches
           que son étape implique (statut déduit, sans validation finale) ;
@@ -80,16 +84,21 @@ def nouvelle_operation(dossier: dict, jour: str) -> dict:
     etape = norm_etape(dossier["etape"])
     m = re.match(r"^(\d{2})\.(\d{2})", dossier["nom"].strip())
     debut = f"20{m.group(1)}-{m.group(2)}-01" if m and 1 <= int(m.group(2)) <= 12 else jour
-    return {"id": op_id(dossier["dossier"]), "dossier": dossier["dossier"], "nom": nom_affiche(dossier["nom"]),
-            "adresse": "", "etape": etape, "source": "Drive MS PROJETS (création automatique)",
+    groupe = dossier.get("groupe")
+    op = {"id": op_id(dossier["dossier"]), "dossier": dossier["dossier"], "nom": nom_affiche(dossier["nom"]),
+            "adresse": "", "etape": etape,
+            "source": f"Drive {dossier.get('drive') or 'MS PROJETS'} (création automatique)",
             "debut": debut, "replan": jour, "maj": jour,
-            "typos": ["ACHAT_REVENTE", "LIBRE", "VENTE_UNITE"],
+            "typos": ["ACHAT_REVENTE", "LIBRE", "VENTE_UNITE"] + (["ASSOCIES"] if groupe else []),
             "taches": baseline(etape, jour),
             "custom": [{"id": "X90", "cat": "A", "sc": "Spécifique opération", "drive": True,
                         "nom": "Compléter la fiche de l'opération", "crit": "Important", "statut": "À faire",
                         "desc": "Opération créée automatiquement depuis le Drive : vérifier les typologies, l'adresse et les statuts déduits de l'étape.",
                         "resp": ["MDB"], "decl": "Création automatique", "dep": [], "risque": "Checklist inadaptée à l'opération.",
                         "docs": [], "typo": [], "duree": 2}]}
+    if groupe:
+        op["groupe"] = groupe
+    return op
 
 
 def appliquer(ops: list[dict], pipeline: list[dict], jour: str) -> tuple[list[dict], list[str]]:
@@ -99,13 +108,16 @@ def appliquer(ops: list[dict], pipeline: list[dict], jour: str) -> tuple[list[di
         etape = norm_etape(d["etape"])
         o = par_dossier.get(d["dossier"])
         if o is None:
-            if etape not in ETAPES_CREATION:
+            if etape not in ETAPES_CREATION or d.get("creer") is False:
                 continue
             o = nouvelle_operation(d, jour)
             ops.append(o)
             par_dossier[d["dossier"]] = o
             journal.append(f"Nouvelle opération : {o['nom']} ({etape})")
             continue
+        if d.get("groupe") and not o.get("groupe"):
+            o["groupe"] = d["groupe"]
+            o["maj"] = jour
         if o.get("etape") != etape:
             journal.append(f"{o['nom']} : {o.get('etape')} → {etape}")
             avant = o.get("etape")
