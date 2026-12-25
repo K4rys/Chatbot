@@ -115,6 +115,17 @@ date de rappel 1 à 4 semaines avant l'échéance selon son poids ; mettre `"maj
    - Points d'attention « Haute » du journal : tâche spécifique (`custom`, `"drive": true`) avec date cible.
    - Mettre `"maj"` à la date du jour pour chaque opération modifiée (sinon le navigateur ignore la mise à jour).
    - Une nouvelle opération sans journal garde la tâche X90 « Compléter la fiche de l'opération ».
+4 bis. **Informations ajoutées par Sébastien dans l'application** (depuis le 25/12/2026). Lire les données en ligne
+   (`db_list` collection `ops` du slug ci-dessus, champ `json` de chaque document ; suivre `nextCursor`). Pour chaque
+   tâche qui a des `notes` (`[{d, ts, txt, traite?}]`) dont le `ts` est supérieur à son `parNote` (absent = 0) et sans `traite` :
+   - interpréter ces notes comme une source (même règle que le journal : statut changé seulement si la note l'établit,
+     sinon « à vérifier ») ; en déduire `statut`, `reelle`, `cible`, `rappel` ;
+   - écrire dans `ops_maj.json`, pour cette tâche de l'opération : les champs déduits, `comm` = commentaire en ligne
+     actuel complété par « D'après ta note du JJ/MM : … », et `parNote` = le plus grand `ts` des notes lues ;
+   - mettre `"maj"` de l'opération à la date du jour (sinon le navigateur ignore la mise à jour).
+   Le navigateur applique ces champs même à une tâche modifiée à la main, sauf si elle a encore été modifiée après la
+   dernière note lue ; dans tous les cas il marque les notes « prises en compte ». Ne jamais écrire dans la base en ligne.
+   Citer dans le compte rendu les tâches mises à jour d'après une note.
 5. `python pilotage/build.py --operation ops_maj.json --sortie <page>` puis `Artifact` publish de ce fichier
    avec `url` = l'URL ci-dessus.
    Si l'accès en ligne est déployé (variables `PILOTAGE_URL` et `PILOTAGE_SYNC_TOKEN` disponibles), envoyer aussi
@@ -126,7 +137,8 @@ date de rappel 1 à 4 semaines avant l'échéance selon son poids ; mettre `"maj
 ## Ce que fait le navigateur
 - Opération nouvelle : ajoutée.
 - Opération connue avec `maj` plus récent : étape, typologies et tâches mises à jour, **sauf** les tâches
-  modifiées à la main (marquées `manuel`) et les typologies retouchées à la main.
+  modifiées à la main (marquées `manuel`) et les typologies retouchées à la main. Exception : une tâche portant
+  `parNote` (mise à jour tirée des notes, étape 4 bis) met à jour la tâche manuelle si elle n'a pas changé depuis.
 - Rien n'est supprimé par la synchro ; une opération passée en 06 - OUT apparaît comme abandonnée. Pour retirer une
   fiche, l'ajouter à `supprimes` de `meta/etat` (horodatage en ms postérieur à son `modif`) et supprimer `ops/<id>`.
 - Changement de `groupe` dans `pipeline.json` : `sync.py` le reporte (renommage d'en-tête).
