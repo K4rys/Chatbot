@@ -126,6 +126,8 @@ date de rappel 1 à 4 semaines avant l'échéance selon son poids ; mettre `"maj
    Le navigateur applique ces champs même à une tâche modifiée à la main, sauf si elle a encore été modifiée après la
    dernière note lue ; dans tous les cas il marque les notes « prises en compte ». Ne jamais écrire dans la base en ligne.
    Citer dans le compte rendu les tâches mises à jour d'après une note.
+   Statut « Non applicable » (depuis le 27/12/2026) : posé par Sébastien, ou déduit d'une note qui dit « non applicable »,
+   « sans objet » ou « pas concerné ». Ne jamais le remplacer d'après le Drive ; ne pas créer d'alerte sur ces tâches.
 5. `python pilotage/build.py --operation ops_maj.json --sortie <page>` puis `Artifact` publish de ce fichier
    avec `url` = l'URL ci-dessus.
    Si l'accès en ligne est déployé (variables `PILOTAGE_URL` et `PILOTAGE_SYNC_TOKEN` disponibles), envoyer aussi
