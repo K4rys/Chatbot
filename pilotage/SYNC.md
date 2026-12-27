@@ -39,6 +39,11 @@ l'en-tête affiché dans l'application.
 | 05 - ACHEVES | `1zSs1tgPbr_eETw-jmIacFfRccxKlimXv` |
 | 06 - OUT | `1HX2n86zS8lbnmnK14qK62NgHZPsMopC2` |
 
+**Sous-dossiers par année** (règle valable pour tous les Drives) : quand un dossier d'étape, surtout 05 ou 06, contient
+des sous-dossiers nommés par une année (« 2025 », « 2026 »…), lister aussi leur contenu : les opérations sont dedans,
+pas au premier niveau. Collab ECO / 06 - OUT est rangé ainsi (2025 : `1UJBIgnrPrZgUPkKkidxsB6zhPKndSru9`,
+2026 : `1TfmIWK3UsIXFTuYLAU-th2qb0zPybn_z`). Mettre dans `pipeline.json` l'étape du dossier parent (06 - OUT).
+
 **Collab JBA**, **Collab Cyril**, **Collab FTR** — même organisation et mêmes règles que Collab ECO
 (`groupe` = `Collab JBA` / `Collab Cyril` / `Collab FTR`, `drive` = nom du Drive). Au 24/12/2026, Cyril et FTR n'ont
 aucune opération ; dès qu'un dossier apparaît en 02 à 04, l'opération est créée.
@@ -55,7 +60,8 @@ aucune opération ; dès qu'un dossier apparaît en 02 à 04, l'opération est c
 **Collab WIIM** — Drive « Collab WIIM » (`0ADkXNhyldsHpUk9PVA`), `groupe` = `Collab WIIM`, `drive` = `Collab WIIM`.
 Suivre **uniquement** le dossier « DOSSIERS » (`1XOP0jxYMDgSZelrRDMVbbqFhwSkOXDXP`) ; ignorer les autres dossiers
 (00 - ASSOCIES WIIM CLUB, ADMINISTRATIF WIIM, PROPECTS WIIM). Étapes numérotées autrement, converties par `sync.py`
-(« 2 - OFFRE EN COURS » → 02, « 3 - PV SIGNEE » → 03, « 4 - AAE SIGNE » → 04, « 5 - OUT » → 06) : mettre dans
+(« 2 - OFFRE EN COURS » → 02, « 3 - PV SIGNEE » → 03, « 4 - AAE SIGNE » → 04, « 5- ACHEVES » → 05, « 6 - OUT » → 06 ;
+l'étape est reconnue d'abord par son libellé, OUT ou ACHEVES, puis par son numéro) : mettre dans
 `pipeline.json` le nom d'étape tel qu'il est dans le Drive.
 
 | Étape WIIM | ID dossier |
@@ -63,7 +69,8 @@ Suivre **uniquement** le dossier « DOSSIERS » (`1XOP0jxYMDgSZelrRDMVbbqFhwSkOX
 | 2 - OFFRE EN COURS | `11LLS5oFz1bwACFaRlZUMHzPVKkRc1Rst` |
 | 3 - PV SIGNEE | `1hi-P7vm61zmtdZlusA7mWfNRiIAyox8z` |
 | 4 - AAE SIGNE | `10Qx2hMVwPgBeM9tU61X-FSFYShtOVcwL` |
-| 5 - OUT | `10YgRr6iXEMXfzDIz_OFohRSCJLaBEihO` |
+| 5- ACHEVES | `1ksxo2pt0hydfPueyjzxNGMIdJcW-qLUL` |
+| 6 - OUT | `10YgRr6iXEMXfzDIz_OFohRSCJLaBEihO` |
 
 (« 0 - Annonces » et « 1 - A L'ETUDE » : pas d'opération, comme 01 chez MS PROJETS.)
 
@@ -143,4 +150,6 @@ date de rappel 1 à 4 semaines avant l'échéance selon son poids ; mettre `"maj
   `parNote` (mise à jour tirée des notes, étape 4 bis) met à jour la tâche manuelle si elle n'a pas changé depuis.
 - Rien n'est supprimé par la synchro ; une opération passée en 06 - OUT apparaît comme abandonnée. Pour retirer une
   fiche, l'ajouter à `supprimes` de `meta/etat` (horodatage en ms postérieur à son `modif`) et supprimer `ops/<id>`.
+- Une fiche supprimée puis restaurée (encore présente dans l'application) reçoit de nouveau les mises à jour du Drive
+  depuis le 27/12/2026 : ne plus signaler La Mare ni Vitry – Julian Grimau comme anomalie.
 - Changement de `groupe` dans `pipeline.json` : `sync.py` le reporte (renommage d'en-tête).

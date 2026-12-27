@@ -46,16 +46,21 @@ EN_COURS_A = {"02 - OFFRE ENVOYEE": ["A06"], "02B - OFFRE ACCEPTEE": ["A07", "B0
 MARQUEUR = re.compile(r'<script type="application/json" id="seed-ops">(.*?)</script>', re.S)
 
 
-# Collab WIIM numérote ses étapes autrement (« 2 - OFFRE EN COURS », etc.).
-ETAPES_WIIM = {"1": "01 - A L'ETUDE", "2": "02 - OFFRE ENVOYEE", "3": "03 - PV SIGNEE",
-               "4": "04 - AAE SIGNEE", "5": "06 - OUT"}
+# Collab WIIM numérote ses étapes autrement (« 2 - OFFRE EN COURS », « 5- ACHEVES », « 6 - OUT »…) :
+# l'étape est reconnue d'abord par son libellé, puis par son numéro.
+ETAPES_WIIM = {"1": "01 - A L'ETUDE", "2": "02 - OFFRE ENVOYEE", "3": "03 - PV SIGNEE", "4": "04 - AAE SIGNEE"}
 
 
 def norm_etape(e: str) -> str:
     e = re.sub(r"\s+", " ", e.strip().upper())
-    m = re.match(r"^(\d) - ", e)
-    if m and m.group(1) in ETAPES_WIIM:
-        return ETAPES_WIIM[m.group(1)]
+    m = re.match(r"^(\d) ?- ?(.*)$", e)
+    if m:
+        if "OUT" in m.group(2):
+            return "06 - OUT"
+        if "ACHEV" in m.group(2):
+            return "05 - ACHEVES"
+        if m.group(1) in ETAPES_WIIM:
+            return ETAPES_WIIM[m.group(1)]
     for ref in ETAPES:
         if e.startswith(ref.split(" - ")[0] + " "):
             return ref
